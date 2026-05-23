@@ -81,7 +81,7 @@ internal class Ejemplos
         Console.WriteLine(encontrado != null ? encontrado : "No existe");
 
         Console.WriteLine("Buscando legajo 44444:");
-        Alumno? noEncontrado = casoDict.BuscarPorLegajo(55555);
+        Alumno? noEncontrado = casoDict.BuscarPorLegajo(44444);
         Console.WriteLine(noEncontrado != null ? noEncontrado : "No existe");
 
         Console.WriteLine("Eliminando legajo 88888");
@@ -102,9 +102,10 @@ internal class Ejemplos
     public static void EjemploLinq()
     {
         CasoLinq casoLinq = new CasoLinq();
-
-        Console.WriteLine($"1. Primer libro: {casoLinq.GetPrimero()}");
-        Console.WriteLine($"2. Ultimo libro: {casoLinq.GetUltimo()}");
+        var primero = casoLinq.GetPrimero();
+        Console.WriteLine($"1. Primer libro: {(primero != null ? primero.Titulo : "No hay libros")}");
+        var ultimo = casoLinq.GetUltimo();
+        Console.WriteLine($"2. Ultimo libro: {(ultimo != null ? ultimo.Titulo : "No hay libros")}");
         Console.WriteLine($"3. Suma total de precios: {casoLinq.GetTotalPrecios():C}");
 
         decimal promedio = casoLinq.GetPromedioPrecios();
@@ -123,13 +124,15 @@ internal class Ejemplos
         {
             Console.WriteLine($"      {listaStrings[i]}");
         }
+        var caro = casoLinq.GetMayorPrecio();
+        Console.WriteLine($"\n7. Libro mas caro: {(caro != null ? $"{caro.Titulo} ({ caro.Precio:C})" :"No hay")}");
+        var barato = casoLinq.GetMenorPrecio();
+        Console.WriteLine($"8. Libro mas barato: {(barato != null ? $"{barato.Titulo} ({barato.Precio:C})" :"No hay")}");
 
-        Console.WriteLine("\n7. Libro mas caro: {casoLinq.GetMayorPrecio()}");
-        Console.WriteLine($"8. Libro mas barato: {casoLinq.GetMenorPrecio()}");
-        Console.WriteLine("\n9. Libros que superan el promedio de {promedio:C}:");
+        Console.WriteLine($"\n9. Libros que superan el promedio de {promedio:C}:");
         foreach(var libro in casoLinq.GetMayorPromedio())
         {
-            Console.WriteLine($"     {libro.Titulo} ({libro.Precio:C}");
+            Console.WriteLine($"     {libro.Titulo} ({libro.Precio:C})");
 
         }
         Console.WriteLine("\n10. Primeros 3 libros ordenados alfabeticamente de Z-A");
